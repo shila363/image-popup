@@ -1,26 +1,35 @@
-const progressBar = document.getElementById('progress');
-const percentText = document.getElementById('percent');
+let imgContainer = Array.from(document.querySelectorAll('.img_container img'));
+let previewBody = document.querySelector('.previewBody');
+let previewImage = document.querySelector('.previewImage img');
+let cross = document.querySelector('.cross');
+let next = document.querySelector('.next');
+let prev = document.querySelector('.prev');
 
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollPercent = Math.round((scrollTop / docHeight) * 100);
-
-  // Angle for conic-gradient
-  const angle = (scrollPercent / 100) * 360;
-
-  // Three-color gradient
-  progressBar.style.background = `conic-gradient(
-    #ff4d4d 0deg ${angle * 0.33}deg,
-    #ffff4d ${angle * 0.33}deg ${angle * 0.66}deg,
-    #4dff4d ${angle * 0.66}deg ${angle}deg,
-    #444 ${angle}deg 360deg
-  )`;
-
-  percentText.textContent = `${scrollPercent}%`;
+let index = 0;
+imgContainer.map((item, i) => {
+    item.addEventListener('click', () => {
+        previewBody.classList.add('active');
+        index = i;
+        previewImage.src = imgContainer[index].src;
+    });
 });
 
+next.addEventListener('click', () => {
+    index++;
+    if (index > imgContainer.length - 1) {
+        index = 0;
+    }
+    previewImage.src = imgContainer[index].src;
+});
 
+prev.addEventListener('click', () => {
+    index--;
+    if (index < 0) {
+        index = imgContainer.length - 1;
+    }
+    previewImage.src = imgContainer[index].src;
+});
 
-
-
+cross.addEventListener('click', () => {
+    previewBody.classList.remove('active');
+});

@@ -1,37 +1,160 @@
-body {
-  height: 3000px; /* Scroll testing */
+* {
   margin: 0;
-  background: #111;
-  color: #fff;
-  font-family: Arial, sans-serif;
+  padding: 0;
+  box-sizing: border-box;
 }
-/* Progress Circle Container */
-.progress-container {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 150px;
-  height: 150px;
+a {
+  text-decoration: none;
 }
-/* Conic Gradient Progress Circle */
-.progress {
+
+ul,
+li {
+  list-style: none;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#image {
   width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: conic-gradient(#ff4d4d 0deg, #ffff4d 0deg, #4dff4d 0deg, #444 0deg);
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.1s linear;
 }
-/* Percentage / Scroll Text */
-.progress span {
+#image .img_container {
+  width: calc(25% - 20px);
+  height: 410px;
+  position: relative;
+  margin: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+
+}
+#image .img_container img {
+  width: 100%;
+  border-radius: 10px;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  cursor: pointer;
+  z-index: 44;
+}
+/* #image .img_container::before {
+  content: "";
   position: absolute;
-  font-size: 1.5rem;
-  font-weight: bold;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  visibility: hidden;
+  opacity: 0;
+  z-index: 5;
+  z-index: -1;
+}
+#image .img_container:hover::before {
+  visibility: visible;
+  opacity: 1;
+  border-radius: 10px;
+} */
+#image .previewBody {
+  position: absolute;
+  left: 0;
+  top: 0;
+  backdrop-filter: blur(3px);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.5s ease;
+  z-index: 545;
+}
+#image .previewBody.active{
+    visibility: visible;
+    opacity: 1;
+}
+#image .previewBody .previewImage {
+  width: 350px;
+}
+#image .previewBody .previewImage img {
+  width: 100%;
+  height: 500px;
+  border-radius: 10px;
+}
+#image .cross {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 30px;
+  background: #000;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  text-align: center;
+  line-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+  transition: all 0.5s ease;
+}
+#image .cross:hover {
+  transform: rotate(360deg);
+  outline: 1px solid #000;
+  color: #000;
+  background: transparent;
 }
 
-
-
- 
+#image .next{
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    height: 50px;
+    width: 35px;
+    position: absolute;
+    right: 30%;
+    cursor: pointer;
+    border-radius: 5px;
+}
+#image .next:hover{
+    background: transparent;
+    color: #000;
+    outline: 1px solid #000;
+}
+.prev{
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    height: 50px;
+    width: 35px;
+    position: absolute;
+    left: 30%;
+    cursor: pointer;
+    border-radius: 5px;
+}
+#image .preview:hover{
+    background: transparent;
+    color: #000;
+    outline: 1px solid #000;
+}
